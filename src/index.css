@@ -28,6 +28,7 @@
   --gemini-color: #38bdf8;
   --adb-color: #3ddc84;
   --magick-color: #ec4899;
+  --cloudflared-color: #f38020;
 
   --accent-color: var(--ollama-color); /* default fallback */
   --accent-glow: rgba(168, 85, 247, 0.25);
@@ -171,6 +172,10 @@ body {
 .magick-accent {
   --accent-color: var(--magick-color);
   --accent-glow: rgba(236, 72, 153, 0.25);
+}
+.cloudflared-accent {
+  --accent-color: var(--cloudflared-color);
+  --accent-glow: rgba(243, 128, 32, 0.25);
 }
 
 /* Layout Elements */

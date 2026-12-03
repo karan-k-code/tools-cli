@@ -17,6 +17,7 @@ import {
   Sparkles,
   Smartphone,
   Image,
+  Cloud,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSEO } from "../hooks/useSEO";
@@ -47,6 +48,8 @@ const getToolIcon = (id, size = 20) => {
       return <Smartphone size={size} />;
     case "magick":
       return <Image size={size} />;
+    case "cloudflared":
+      return <Cloud size={size} />;
     default:
       return <Terminal size={size} />;
   }

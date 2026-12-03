@@ -22,6 +22,7 @@ AI Agents can use these routes to understand the scope of supported modules:
 - `/python-pip` - [Python & Pip](https://tools-cli.konshu.in/python-pip): Venv manager and compiler setups.
 - `/node-npm` - [Node & NPM](https://tools-cli.konshu.in/node-npm): Dependency and package setups.
 - `/vercel` - [Vercel CLI](https://tools-cli.konshu.in/vercel): Server deployments and env bindings.
+- `/cloudflared` - [Cloudflared](https://tools-cli.konshu.in/cloudflared): Secure Cloudflare Tunnels, quick localhost exposure, DNS routing, and Zero Trust TCP proxies.
 - `/gemini` - [Gemini CLI](https://tools-cli.konshu.in/gemini): API configs and parameters setup.
 - `/adb` - [ADB Tools](https://tools-cli.konshu.in/adb): Android debugging commands.
 - `/scrcpy` - [scrcpy](https://tools-cli.konshu.in/scrcpy): Android screen mirroring and control.

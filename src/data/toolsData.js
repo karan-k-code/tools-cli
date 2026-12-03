@@ -20,6 +20,7 @@ import { starship } from "./tools/starship.js";
 import { gh } from "./tools/gh.js";
 import { nmap } from "./tools/nmap.js";
 import { scrcpy } from "./tools/scrcpy.js";
+import { cloudflared } from "./tools/cloudflared.js";
 import { theHarvester } from "./tools/theHarvester.js";
 
 export const toolsData = [
@@ -27,6 +28,7 @@ export const toolsData = [
   gh,
   nmap,
   scrcpy,
+  cloudflared,
   ollama,
   ffmpeg,
   ytdlp,

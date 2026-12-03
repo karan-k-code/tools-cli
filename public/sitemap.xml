@@ -98,6 +98,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- Cloudflared -->
+  <url>
+    <loc>https://tools-cli.konshu.in/cloudflared</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- ImageMagick -->
   <url>
     <loc>https://tools-cli.konshu.in/magick</loc>
