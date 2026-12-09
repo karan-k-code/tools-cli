@@ -10,6 +10,12 @@
   height: 520px;
 }
 
+@media (max-width: 1024px) {
+  .terminal-card {
+    height: 420px;
+  }
+}
+
 .terminal-header {
   background: #0d0f17;
   border-bottom: 1px solid var(--border-color);

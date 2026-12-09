@@ -22,7 +22,7 @@ import LegalPopup from "./components/LegalPopup";
 import About from "./components/About";
 
 // main content components
-import { Check, Search, X } from "lucide-react";
+import { Check, Search, X, Menu } from "lucide-react";
 import { toolsData } from "./data/toolsData";
 import Sidebar from "./components/Sidebar";
 import DashboardHome from "./components/DashboardHome";
@@ -90,6 +90,19 @@ export default function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
+  // Tablet / mobile sidebar drawer state
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // Close drawer on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsSidebarOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
   // Installation OS Tabs
   const [activeOsTab, setActiveOsTab] = useState("windows");
 
@@ -306,6 +319,8 @@ export default function App() {
           activeToolId={activeToolId}
           showQuiz={showQuiz}
           showSearch={showSearch}
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
         />
       )}
 
@@ -322,28 +337,39 @@ export default function App() {
         {!isFullPage && (
           <>
             <header className="app-header">
-              <div className="breadcrumb-container">
-                <Link to="/" className="breadcrumb-root">
-                  Workspace
-                </Link>
-                <span className="breadcrumb-separator">/</span>
-                <span className="breadcrumb-current">
-                  {showQuiz
-                    ? "CLI Quiz"
-                    : showSearch
-                      ? "Search Tools"
-                      : showDonate
-                        ? "Support Tools CLI"
-                        : showTerms
-                          ? "Terms of Service"
-                          : showPrivacy
-                            ? "Privacy Policy"
-                            : showDisclaimer
-                              ? "Disclaimer"
-                              : activeTool
-                                ? activeTool.name
-                                : "Dashboard Overview"}
-                </span>
+              <div className="header-left-group">
+                <button
+                  type="button"
+                  className="sidebar-toggle-btn"
+                  aria-label="Open navigation menu"
+                  aria-expanded={isSidebarOpen}
+                  onClick={() => setIsSidebarOpen((prev) => !prev)}
+                >
+                  <Menu size={20} />
+                </button>
+                <div className="breadcrumb-container">
+                  <Link to="/" className="breadcrumb-root">
+                    Workspace
+                  </Link>
+                  <span className="breadcrumb-separator">/</span>
+                  <span className="breadcrumb-current">
+                    {showQuiz
+                      ? "CLI Quiz"
+                      : showSearch
+                        ? "Search Tools"
+                        : showDonate
+                          ? "Support Tools CLI"
+                          : showTerms
+                            ? "Terms of Service"
+                            : showPrivacy
+                              ? "Privacy Policy"
+                              : showDisclaimer
+                                ? "Disclaimer"
+                                : activeTool
+                                  ? activeTool.name
+                                  : "Dashboard Overview"}
+                  </span>
+                </div>
               </div>
               <div className="nav-search-container">
                 <Search className="nav-search-icon" />
@@ -368,6 +394,7 @@ export default function App() {
               </div>
               <div className="header-status-group">
                 <span
+                  className="header-status-label"
                   style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}
                 >
                   Local Host: 127.0.0.1

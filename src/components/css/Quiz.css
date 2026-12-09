@@ -16,6 +16,13 @@
   border-top: 4px solid var(--ollama-color);
 }
 
+@media (max-width: 1024px) {
+  .quiz-container {
+    margin: 1.5rem auto;
+    padding: 1.75rem 1.5rem;
+  }
+}
+
 .quiz-header {
   display: flex;
   justify-content: space-between;

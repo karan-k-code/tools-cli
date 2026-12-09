@@ -3,7 +3,7 @@
   <!-- Main Home Dashboard -->
   <url>
     <loc>https://tools-cli.konshu.in/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -161,12 +161,33 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-    <!-- About Section -->
+  <!-- theHarvester -->
+  <url>
+    <loc>https://tools-cli.konshu.in/theharvester</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Search CLI Tools -->
+  <url>
+    <loc>https://tools-cli.konshu.in/search</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- About Section -->
   <url>
     <loc>https://tools-cli.konshu.in/about</loc>
     <lastmod>2026-08-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <!-- Donate & Support -->
+  <url>
+    <loc>https://tools-cli.konshu.in/donate</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <!-- Quiz Section -->
   <url>

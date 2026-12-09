@@ -95,9 +95,20 @@
   padding: 0.2rem 0.65rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .home-hero {
-    padding: 1.5rem;
+    padding: 1.75rem;
+  }
+
+  .landing-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    padding: 1.35rem;
   }
 }
 
@@ -207,7 +218,17 @@
   margin-bottom: 2.5rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .dashboard-stats {
+    gap: 1rem;
+  }
+
+  .stat-card {
+    padding: 1rem 1.15rem;
+  }
+}
+
+@media (max-width: 680px) {
   .dashboard-stats {
     grid-template-columns: 1fr;
   }
