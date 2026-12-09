@@ -22,6 +22,7 @@ import { nmap } from "./tools/nmap.js";
 import { scrcpy } from "./tools/scrcpy.js";
 import { cloudflared } from "./tools/cloudflared.js";
 import { theHarvester } from "./tools/theHarvester.js";
+import { linux } from "./tools/linux.js";
 
 export const toolsData = [
   git,
@@ -47,6 +48,7 @@ export const toolsData = [
   lazygit,
   starship,
   theHarvester,
+  linux,
 ];
 
 export const quizQuestions = [

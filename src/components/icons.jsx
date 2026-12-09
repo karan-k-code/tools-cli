@@ -11,6 +11,7 @@ import {
   Smartphone,
   Image,
   Cloud,
+  Server,
 } from "lucide-react";
 
 /**
@@ -42,6 +43,8 @@ export const ToolIcon = ({ id, size = 20 }) => {
       return <Image size={size} />;
     case "cloudflared":
       return <Cloud size={size} />;
+    case "linux":
+      return <Server size={size} />;
     default:
       return <Terminal size={size} />;
   }

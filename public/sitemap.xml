@@ -168,6 +168,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Linux Commands -->
+  <url>
+    <loc>https://tools-cli.konshu.in/linux</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
   <!-- Search CLI Tools -->
   <url>
     <loc>https://tools-cli.konshu.in/search</loc>
