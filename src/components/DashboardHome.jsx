@@ -8,55 +8,16 @@ import {
   Trash2,
   CheckCircle2,
   ExternalLink,
-  GitBranch,
-  Cpu,
-  Video,
-  Download,
-  Layers,
-  Triangle,
   Sparkles,
-  Smartphone,
-  Image,
-  Cloud,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSEO } from "../hooks/useSEO";
-import { GithubIcon } from "./icons";
+import { GithubIcon, ToolIcon } from "./icons";
 import "./css/DashboardHome.css";
-
-const getToolIcon = (id, size = 20) => {
-  switch (id) {
-    case "git":
-      return <GitBranch size={size} />;
-    case "ollama":
-      return <Cpu size={size} />;
-    case "ffmpeg":
-      return <Video size={size} />;
-    case "yt-dlp":
-      return <Download size={size} />;
-    case "python-pip":
-      return <Terminal size={size} />;
-    case "utils":
-      return <Layers size={size} />;
-    case "node-npm":
-      return <Code size={size} />;
-    case "vercel":
-      return <Triangle size={size} fill="currentColor" />;
-    case "gemini":
-      return <Sparkles size={size} />;
-    case "adb":
-      return <Smartphone size={size} />;
-    case "magick":
-      return <Image size={size} />;
-    case "cloudflared":
-      return <Cloud size={size} />;
-    default:
-      return <Terminal size={size} />;
-  }
-};
 
 export default function DashboardHome({
   toolsData,
+  categoryTools,
   favorites,
   handleCopyToClipboard,
   handleRunCommand,
@@ -73,26 +34,16 @@ export default function DashboardHome({
   return (
     <div>
       {/* Dashboard Welcome Hero */}
-      <section style={{ marginBottom: "3rem", textAlign: "left" }}>
-        <h1
-          style={{
-            fontSize: "3rem",
-            fontWeight: 800,
-            margin: "0 0 0.5rem 0",
-            letterSpacing: "-1.5px",
-          }}
-        >
+      <section className="home-hero">
+        <div className="home-hero-badge">
+          <Sparkles size={14} />
+          <span>Interactive Developer CLI Workspace</span>
+        </div>
+        <h1 className="home-hero-title">
           Interactive{" "}
           <span style={{ color: "var(--accent-color)" }}>CLI Companion</span>
         </h1>
-        <p
-          style={{
-            fontSize: "1.2rem",
-            color: "var(--text-secondary)",
-            maxWidth: "750px",
-            lineHeight: 1.6,
-          }}
-        >
+        <p className="home-hero-subtitle" style={{ marginBottom: 0 }}>
           Learn how to master advanced command line tools like Git, local AI
           models (Ollama), multimedia rendering (FFmpeg), high-speed extractors
           (yt-dlp), and python runtime environments.
@@ -140,20 +91,19 @@ export default function DashboardHome({
       </section>
 
       {/* Landing Cards Grid */}
-      <h2
-        style={{
-          fontSize: "1.4rem",
-          fontWeight: 800,
-          textAlign: "left",
-          marginBottom: "1.25rem",
-          color: "#fff",
-        }}
-      >
-        Select a Tool to Learn & Configure
-      </h2>
+      <div className="tools-toolbar">
+        <div className="tools-toolbar-heading">
+          <h2 className="tools-section-title">
+            Select a Tool to Learn & Configure
+          </h2>
+          <span className="tools-count-badge">
+            {categoryTools.length} of {toolsData.length} tools
+          </span>
+        </div>
+      </div>
 
       <div className="landing-grid">
-        {toolsData.map((tool) => (
+        {categoryTools.map((tool) => (
           <div
             key={tool.id}
             className="landing-card"
@@ -169,9 +119,12 @@ export default function DashboardHome({
                   backgroundColor: `rgba(${parseInt(tool.color.substring(1, 3), 16)}, ${parseInt(tool.color.substring(3, 5), 16)}, ${parseInt(tool.color.substring(5, 7), 16)}, 0.12)`,
                 }}
               >
-                {getToolIcon(tool.id, 22)}
+                <ToolIcon id={tool.id} size={22} />
               </div>
-              <h3 className="landing-card-title">{tool.name}</h3>
+              <div className="landing-card-title-group">
+                <h3 className="landing-card-title">{tool.name}</h3>
+                <span className="landing-card-category">{tool.category}</span>
+              </div>
             </div>
             <p className="landing-card-tagline">{tool.tagline}</p>
             <div className="landing-card-footer">

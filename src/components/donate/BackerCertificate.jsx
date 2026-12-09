@@ -36,17 +36,17 @@ export default function BackerCertificate({ donorName, activeAmount, activeUsdAm
         </div>
       </div>
 
-      <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
+      <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
         <button
           type="button"
-          className="quiz-reset-btn"
+          className="donate-btn-secondary"
           onClick={onDownload}
-          style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
         >
           <Download size={16} />
           <span>Download PDF</span>
         </button>
-        <button type="button" className="quiz-next-btn" onClick={onClose}>
+        <button type="button" className="donate-btn-primary" onClick={onClose}>
           Back to Dashboard
         </button>
       </div>

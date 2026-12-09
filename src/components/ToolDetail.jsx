@@ -72,7 +72,10 @@ export default function ToolDetail({
 }) {
   useSEO({
     title: `${activeTool.name} Command Companion - Simulator & Guide | Tools Cli`,
-    description: activeTool.description || activeTool.tagline || `Learn, configure, and simulate ${activeTool.name} commands interactively.`,
+    description:
+      activeTool.description ||
+      activeTool.tagline ||
+      `Learn, configure, and simulate ${activeTool.name} commands interactively.`,
     path: activeTool.id,
     activeSchema: {
       "@context": "https://schema.org",
@@ -94,7 +97,7 @@ export default function ToolDetail({
         price: "0",
         priceCurrency: "USD",
       },
-    }
+    },
   });
 
   // Todo : Add a useEffect to reset builderOpts when activeTool changes
@@ -375,7 +378,9 @@ export default function ToolDetail({
             {activeTool.cheatsheets.map((sheet) => (
               <div key={sheet.title} className="cheatsheet-card">
                 <div className="cheatsheet-title">
-                  {sheet.icon && <span style={{ marginRight: "8px" }}>{sheet.icon}</span>}
+                  {sheet.icon && (
+                    <span style={{ marginRight: "8px" }}>{sheet.icon}</span>
+                  )}
                   {sheet.title}
                 </div>
                 <div className="cheatsheet-list">

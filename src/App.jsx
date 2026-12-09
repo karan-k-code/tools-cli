@@ -22,11 +22,21 @@ import LegalPopup from "./components/LegalPopup";
 import About from "./components/About";
 
 // main content components
-import { Check } from "lucide-react";
+import { Check, Search, X } from "lucide-react";
 import { toolsData } from "./data/toolsData";
 import Sidebar from "./components/Sidebar";
 import DashboardHome from "./components/DashboardHome";
+import SearchPage from "./components/SearchPage";
 import ToolDetail from "./components/ToolDetail";
+
+const CATEGORIES = [
+  "All",
+  "VCS",
+  "AI",
+  "Media",
+  "Utilities",
+  "Information Gathering",
+];
 
 export default function App() {
   const location = useLocation();
@@ -35,6 +45,7 @@ export default function App() {
   // Derived routing states from URL path (using cleanPath to support clean parsing)
   const cleanPath = location.pathname.replace(/^\//, "");
   const showQuiz = cleanPath === "quiz";
+  const showSearch = cleanPath === "search";
   const showDonate = cleanPath === "donate";
   const showTerms = cleanPath === "terms";
   const showPrivacy = cleanPath === "privacy";
@@ -46,6 +57,7 @@ export default function App() {
   // Find active tool from route param
   const activeToolId =
     !showQuiz &&
+    !showSearch &&
     !showDonate &&
     !showTerms &&
     !showPrivacy &&
@@ -134,17 +146,56 @@ export default function App() {
     }));
   }, []);
 
-  // Filter tools for Sidebar
+  // Filter tools by category for Home Page
+  const categoryTools = useMemo(() => {
+    if (activeCategory === "All") return toolsData;
+    return toolsData.filter((tool) => tool.category === activeCategory);
+  }, [activeCategory]);
+
+  // Filter tools by search + category for Search Page
   const filteredTools = useMemo(() => {
-    return toolsData.filter((tool) => {
-      const matchesSearch =
-        tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        tool.tagline.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesCategory =
-        activeCategory === "All" || tool.category === activeCategory;
-      return matchesSearch && matchesCategory;
+    const query = searchQuery.trim().toLowerCase();
+    return categoryTools.filter((tool) => {
+      if (!query) return true;
+      return (
+        tool.name.toLowerCase().includes(query) ||
+        tool.tagline.toLowerCase().includes(query) ||
+        tool.category.toLowerCase().includes(query)
+      );
     });
-  }, [searchQuery, activeCategory]);
+  }, [categoryTools, searchQuery]);
+
+  const handleSearchChange = useCallback(
+    (value) => {
+      setSearchQuery(value);
+      const trimmed = value.trim();
+      const targetUrl = trimmed
+        ? `/search?q=${encodeURIComponent(value)}`
+        : "/search";
+
+      if (location.pathname === "/search") {
+        navigate(targetUrl, { replace: true });
+      } else if (trimmed !== "") {
+        navigate(targetUrl);
+      }
+    },
+    [location.pathname, navigate],
+  );
+
+  const handleClearAndHome = useCallback(() => {
+    setSearchQuery("");
+    navigate("/");
+  }, [navigate]);
+
+  const handleCategorySelect = useCallback(
+    (cat) => {
+      setActiveCategory(cat);
+      if (location.pathname !== "/" && location.pathname !== "/search") {
+        navigate("/");
+      }
+    },
+    [location.pathname, navigate],
+  );
 
   const fallbackCopyToClipboard = useCallback(
     (text, type) => {
@@ -251,13 +302,10 @@ export default function App() {
       {/* Sidebar Navigation */}
       {!isFullPage && (
         <Sidebar
-          filteredTools={filteredTools}
+          toolsData={toolsData}
           activeToolId={activeToolId}
           showQuiz={showQuiz}
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
+          showSearch={showSearch}
         />
       )}
 
@@ -272,45 +320,86 @@ export default function App() {
       >
         {/* Header */}
         {!isFullPage && (
-          <header className="app-header">
-            <div className="breadcrumb-container">
-              <Link to="/" className="breadcrumb-root">
-                Workspace
-              </Link>
-              <span className="breadcrumb-separator">/</span>
-              <span className="breadcrumb-current">
-                {showQuiz
-                  ? "CLI Quiz"
-                  : showDonate
-                    ? "Support Tools CLI"
-                    : showTerms
-                      ? "Terms of Service"
-                      : showPrivacy
-                        ? "Privacy Policy"
-                        : showDisclaimer
-                          ? "Disclaimer"
-                          : activeTool
-                            ? activeTool.name
-                            : "Dashboard Overview"}
-              </span>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-              <span
-                style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}
-              >
-                Local Host: 127.0.0.1
-              </span>
-              <span
-                className="status-dot"
-                style={{
-                  backgroundColor: activeTool
-                    ? activeTool.color
-                    : "var(--accent-color)",
-                  boxShadow: `0 0 8px ${activeTool ? activeTool.color : "var(--accent-color)"}`,
-                }}
-              />
-            </div>
-          </header>
+          <>
+            <header className="app-header">
+              <div className="breadcrumb-container">
+                <Link to="/" className="breadcrumb-root">
+                  Workspace
+                </Link>
+                <span className="breadcrumb-separator">/</span>
+                <span className="breadcrumb-current">
+                  {showQuiz
+                    ? "CLI Quiz"
+                    : showSearch
+                      ? "Search Tools"
+                      : showDonate
+                        ? "Support Tools CLI"
+                        : showTerms
+                          ? "Terms of Service"
+                          : showPrivacy
+                            ? "Privacy Policy"
+                            : showDisclaimer
+                              ? "Disclaimer"
+                              : activeTool
+                                ? activeTool.name
+                                : "Dashboard Overview"}
+                </span>
+              </div>
+              <div className="nav-search-container">
+                <Search className="nav-search-icon" />
+                <input
+                  type="text"
+                  className="nav-search-input"
+                  placeholder="Search CLI tools..."
+                  aria-label="Search CLI tools"
+                  value={searchQuery}
+                  onChange={(e) => handleSearchChange(e.target.value)}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="nav-search-clear"
+                    aria-label="Clear search"
+                    onClick={() => handleSearchChange("")}
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+              <div className="header-status-group">
+                <span
+                  style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}
+                >
+                  Local Host: 127.0.0.1
+                </span>
+                <span
+                  className="status-dot"
+                  style={{
+                    backgroundColor: activeTool
+                      ? activeTool.color
+                      : "var(--accent-color)",
+                    boxShadow: `0 0 8px ${activeTool ? activeTool.color : "var(--accent-color)"}`,
+                  }}
+                />
+              </div>
+            </header>
+
+            <nav className="category-bar" aria-label="Tool categories">
+              <span className="category-bar-label">Categories</span>
+              <div className="category-pills">
+                {CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    className={`category-pill ${activeCategory === cat ? "active" : ""}`}
+                    onClick={() => handleCategorySelect(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </nav>
+          </>
         )}
 
         <main className={isFullPage ? "main-content-full" : "main-content"}>
@@ -320,10 +409,23 @@ export default function App() {
               element={
                 <DashboardHome
                   toolsData={toolsData}
+                  categoryTools={categoryTools}
                   favorites={favorites}
                   handleCopyToClipboard={handleCopyToClipboard}
                   handleRunCommand={handleRunCommand}
                   handleDeleteFavorite={handleDeleteFavorite}
+                />
+              }
+            />
+            <Route
+              path="/search"
+              element={
+                <SearchPage
+                  toolsData={toolsData}
+                  filteredTools={filteredTools}
+                  searchQuery={searchQuery}
+                  activeCategory={activeCategory}
+                  onClearAndHome={handleClearAndHome}
                 />
               }
             />

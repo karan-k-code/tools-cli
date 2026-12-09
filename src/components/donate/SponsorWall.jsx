@@ -1,29 +1,32 @@
-import { Award } from "lucide-react";
+import { Award, Sparkles } from "lucide-react";
 
 export default function SponsorWall({ sponsors }) {
   const sponsorsList = Array.isArray(sponsors) ? sponsors : [];
 
   return (
     <div className="sponsors-wall">
-      <h3 style={{ fontSize: "1.2rem", fontWeight: 800, color: "#fff", margin: 0 }}>
-        Sponsor Wall of Fame
-      </h3>
-      <p style={{ fontSize: "0.8rem", color: "var(--text-secondary)", margin: "0.25rem 0 1.25rem 0" }}>
-        Thank you to our latest developers and backers who make this possible.
-      </p>
+      <div className="sponsors-wall-header">
+        <div>
+          <h3 className="sponsors-wall-title">Sponsor Wall of Fame</h3>
+          <p className="sponsors-wall-subtitle">
+            Thank you to our developers and backers who help keep Tools CLI free.
+          </p>
+        </div>
+        <span className="sponsors-count-badge">
+          {sponsorsList.length} {sponsorsList.length === 1 ? "Sponsor" : "Sponsors"}
+        </span>
+      </div>
+
       {sponsorsList.length === 0 ? (
-        <div
-          style={{
-            background: "var(--bg-secondary)",
-            border: "1px dashed var(--border-color)",
-            borderRadius: "12px",
-            padding: "2rem",
-            textAlign: "center",
-            color: "var(--text-secondary)",
-            fontSize: "0.85rem",
-          }}
-        >
-          0 sponsors
+        <div className="sponsors-empty-box">
+          <div className="sponsors-empty-icon">
+            <Sparkles size={20} />
+          </div>
+          <h4>Be the first featured sponsor</h4>
+          <p>
+            No sponsors listed yet. Support Tools CLI above to claim the first
+            spot on the Wall of Fame.
+          </p>
         </div>
       ) : (
         <div className="sponsors-grid">
@@ -36,7 +39,7 @@ export default function SponsorWall({ sponsors }) {
                 </span>
                 <span className="sponsor-amount">{sp.amount}</span>
               </div>
-              <p className="sponsor-message">"{sp.message}"</p>
+              <p className="sponsor-message">&ldquo;{sp.message}&rdquo;</p>
               <span className="sponsor-date">{sp.date}</span>
             </div>
           ))}

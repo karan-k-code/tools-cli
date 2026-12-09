@@ -1,3 +1,52 @@
+import {
+  Terminal,
+  GitBranch,
+  Cpu,
+  Video,
+  Download,
+  Code,
+  Layers,
+  Triangle,
+  Sparkles,
+  Smartphone,
+  Image,
+  Cloud,
+} from "lucide-react";
+
+/**
+ * Renders the Lucide icon component matching a CLI tool ID.
+ */
+export const ToolIcon = ({ id, size = 20 }) => {
+  switch (id) {
+    case "git":
+      return <GitBranch size={size} />;
+    case "ollama":
+      return <Cpu size={size} />;
+    case "ffmpeg":
+      return <Video size={size} />;
+    case "yt-dlp":
+      return <Download size={size} />;
+    case "python-pip":
+      return <Terminal size={size} />;
+    case "utils":
+      return <Layers size={size} />;
+    case "node-npm":
+      return <Code size={size} />;
+    case "vercel":
+      return <Triangle size={size} fill="currentColor" />;
+    case "gemini":
+      return <Sparkles size={size} />;
+    case "adb":
+      return <Smartphone size={size} />;
+    case "magick":
+      return <Image size={size} />;
+    case "cloudflared":
+      return <Cloud size={size} />;
+    default:
+      return <Terminal size={size} />;
+  }
+};
+
 // Inline GitHub SVG Icon (Since Lucide v1.x doesn't export brand icons)
 export const GithubIcon = ({ size = 18, ...props }) => (
   <svg 
