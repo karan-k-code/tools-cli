@@ -30,6 +30,7 @@
   --magick-color: #ec4899;
   --cloudflared-color: #f38020;
   --linux-color: #f59e0b;
+  --locker-color: #14b8a6;
 
   --accent-color: var(--ollama-color); /* default fallback */
   --accent-glow: rgba(168, 85, 247, 0.25);
@@ -181,6 +182,10 @@ body {
 .linux-accent {
   --accent-color: var(--linux-color);
   --accent-glow: rgba(245, 158, 11, 0.25);
+}
+.locker-accent {
+  --accent-color: var(--locker-color);
+  --accent-glow: rgba(20, 184, 166, 0.25);
 }
 
 /* Layout Elements */

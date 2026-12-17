@@ -23,6 +23,7 @@ import { scrcpy } from "./tools/scrcpy.js";
 import { cloudflared } from "./tools/cloudflared.js";
 import { theHarvester } from "./tools/theHarvester.js";
 import { linux } from "./tools/linux.js";
+import { locker } from "./tools/locker.js";
 
 export const toolsData = [
   git,
@@ -49,6 +50,7 @@ export const toolsData = [
   starship,
   theHarvester,
   linux,
+  locker,
 ];
 
 export const quizQuestions = [
