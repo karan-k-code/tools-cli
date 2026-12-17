@@ -12,6 +12,7 @@ import {
   Image,
   Cloud,
   Server,
+  Lock,
 } from "lucide-react";
 
 /**
@@ -45,6 +46,8 @@ export const ToolIcon = ({ id, size = 20 }) => {
       return <Cloud size={size} />;
     case "linux":
       return <Server size={size} />;
+    case "locker":
+      return <Lock size={size} />;
     default:
       return <Terminal size={size} />;
   }
