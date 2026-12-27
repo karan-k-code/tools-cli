@@ -1,70 +1,95 @@
-# 💻 Interactive CLI Companion (Tools CLI)
+<div align="center">
 
-[![Vite Build](https://img.shields.io/badge/Vite-v5.0+-purple.svg?style=flat-square)](https://vite.dev)
-[![React](https://img.shields.io/badge/React-v19.0+-blue.svg?style=flat-square)](https://react.dev)
-[![Open Source](https://img.shields.io/badge/Open%20Source-Initiative-gradient.svg?style=flat-square)](#open-source-initiative)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](./LICENSE)
+# 💻 Tools CLI — Interactive CLI Companion
 
-An interactive, high-fidelity developer dashboard designed to help master advanced command line interface (CLI) engines. Configure parameters, preview auto-generated commands, inspect syntax breakdowns, and run simulated shell outputs directly in a sleek, glassmorphic dark-theme browser interface.
+**Configure, understand, and simulate 25+ developer command-line tools in a fast, dark-themed web workspace.**
+
+[![CI](https://github.com/karan-k-code/tools-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/karan-k-code/tools-cli/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live-tools--cli.konshu.in-a855f7?style=flat-square&logo=vercel&logoColor=white)](https://tools-cli.konshu.in)
+[![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-38bdf8?style=flat-square)](./CONTRIBUTING.md)
+
+[Live App](https://tools-cli.konshu.in) · [Report a Bug](https://github.com/karan-k-code/tools-cli/issues/new?template=bug_report.yml) · [Propose a Tool](https://github.com/karan-k-code/tools-cli/issues/new?template=new_tool.yml) · [Contributing](./CONTRIBUTING.md)
+
+</div>
 
 ---
 
-## 🚀 Supported CLI Engines
+## ✨ Overview
 
-The companion currently includes deep configurations, lifecycles, and interactive builders for:
+**Tools CLI** helps developers learn and configure everyday CLI utilities without memorizing dozens of flags. Pick a tool, adjust options interactively, inspect flag-by-flag explanations, run simulated terminal output, copy commands with one click, and bookmark your favorites locally.
 
-* **Version Control**: Git, GitHub CLI (gh), Lazygit.
-* **Local AI**: Ollama, Gemini CLI.
-* **Media Rendering**: FFmpeg, ImageMagick.
-* **Web Scraping**: yt-dlp.
-* **Virtual Environments & Packages**: Python & Pip, Node & NPM.
-* **Modern Shell Utilities**: fzf, zoxide, ripgrep, eza, bat, starship.
-* **Network & DevOps**: Nmap, Cloudflared, Vercel CLI, scrcpy, ADB, docker, tmux.
+---
+
+## 🚀 Supported CLI Tools (25)
+
+| Category | Tools |
+| --- | --- |
+| **VCS** | Git, GitHub CLI (`gh`), Lazygit |
+| **AI** | Ollama, Gemini CLI, Python & Pip |
+| **Media** | FFmpeg, `yt-dlp` |
+| **Information Gathering** | theHarvester |
+| **Utilities** | Linux Commands, `locker`, Cloudflared, Nmap, ImageMagick, ADB, `scrcpy`, Node & npm, Vercel CLI, `fzf`, `zoxide`, `ripgrep`, `eza`, `bat`, Starship, More CLI Utilities (`jq`, `curl`, `docker`, `tmux`) |
 
 ---
 
 ## 🎨 Core Features
 
-1. **Interactive Command Generator**: Select goals and tweak variables using text inputs, toggles, and selectors. The command updates dynamically in real-time.
-2. **Flags / Arguments Breakdown**: Clickable breakdown sections explaining what each option and flag in the generated command does.
-3. **Shell Console Simulator**: Run commands directly in a simulated terminal environment to view mock progress logs and output outputs.
-4. **Knowledge Quiz**: Challenge your terminal syntax knowledge with a 5-question mock certification test interface.
-5. **Favorites / Bookmark Drawer**: Locally save frequently used config commands into a persistent localStorage favorites list.
-6. **Insecure Context Copy Fallback**: Uses a fallback textarea copy utility supporting local area network IP addresses (e.g. `http://10.23.126.23:3000/`) where standard `navigator.clipboard` is blocked by browsers.
-7. **GitHub Repository Integration**: Instant redirection links to official tool GitHub repositories built right into the hero layouts.
-8. **Dynamic Modular SEO**: Dynamic titles, descriptions, and structured JSON-LD schemas managed independently within each page using the custom `useSEO` hook.
-9. **Clean Path Routing**: Path-based routing structure (no hashes like `/#/`) powered by React Router `BrowserRouter`.
+- **Interactive Command Builder** — Dynamically generate real-time commands using dropdowns, text fields, and toggles.
+- **Flag-by-Flag Explanations** — Clear breakdowns explaining every subcommand, option, and argument.
+- **Simulated Terminal Console** — Preview realistic ANSI-styled terminal output right inside the browser.
+- **Dedicated Search Page (`/search`)** — Header search bar routes cleanly from any page to a focused results view.
+- **Category Filtering Bar** — Quickly filter tools by category (`All`, `VCS`, `AI`, `Media`, `Utilities`, `Information Gathering`) right below the navbar.
+- **Responsive Desktop, Tablet & Mobile Layout** — Sticky sidebar on desktop, slide-out drawer on tablet/mobile (`<= 1024px`).
+- **Favorites & Bookmarks** — Save custom generated commands locally via `localStorage`.
+- **CLI Knowledge Quiz (`/quiz`)** — Test your command-line skills interactively.
+- **Dynamic SEO & Clean Routing** — `BrowserRouter` clean paths, sitemap, and per-page metadata via the `useSEO` hook.
+- **Support / Donate Page (`/donate`)** — Two-column sponsorship builder with UPI/QR, Card, PayPal, and Backer Certificate.
+- **Clipboard Fallback** — Works cleanly even on insecure HTTP LAN URLs where `navigator.clipboard` is restricted.
 
 ---
 
 ## 📂 Project Structure
 
-The project has been refactored into a highly clean, modular React component architecture:
-
 ```text
-src/
-├── App.jsx                 # Main entry app layout, routing, and global state
-├── App.css                 # Base container styling definitions
-├── index.css               # Core CSS variables, color tokens, and animations
-├── main.jsx                # DOM mounting entry script wrapped in BrowserRouter
-├── hooks/                  # Reusable Custom React Hooks
-│   └── useSEO.js           # Reusable custom hook for modular page-specific SEO
-├── components/             # Reusable UI Components
-│   ├── Sidebar.jsx         # Sidebar navigation, searches, and category toggles
-│   ├── Sidebar.css         # Sidebar component styling
-│   ├── DashboardHome.jsx   # Home screen landing grids, statistics, and favorites drawer
-│   ├── DashboardHome.css   # Home screen component styling
-│   ├── ToolDetail.jsx      # Active builder configurations, flowchart concept map, and cheatsheet lists
-│   ├── ToolDetail.css      # Active builder component styling
-│   ├── Console.jsx         # Simulated terminal shell screen
-│   ├── Console.css         # Console component styling
-│   ├── Quiz.jsx            # Interactive syntax test engine
-│   ├── Quiz.css            # Quiz component styling
-│   └── icons.jsx           # SVG wrappers for non-standard symbols (e.g. GithubIcon)
-└── data/
-    ├── tools/              # Individual modular JS files for each CLI tool (e.g. git.js, ollama.js)
-    ├── quizQuestions.js    # Trivia questions array
-    └── toolsData.js        # The aggregated entry point exporting the `toolsData` array
+.
+├── .github/
+│   ├── workflows/ci.yml           # Automated ESLint + Vite build CI
+│   ├── ISSUE_TEMPLATE/            # Structured bug, feature & new-tool forms
+│   ├── PULL_REQUEST_TEMPLATE.md   # Standardized PR checklist
+│   └── dependabot.yml             # Weekly npm & Actions dependency updates
+├── public/
+│   ├── robots.txt
+│   └── sitemap.xml                # Updated URL index for all routes & tools
+├── src/
+│   ├── App.jsx                    # Main layout, routing, header search & category bar
+│   ├── index.css                  # Theme tokens, tool accent classes & responsive layout
+│   ├── main.jsx                   # React root wrapped in BrowserRouter
+│   ├── hooks/
+│   │   └── useSEO.js              # Modular SEO meta & JSON-LD hook
+│   ├── components/
+│   │   ├── Sidebar.jsx            # Desktop sidebar / tablet & mobile drawer
+│   │   ├── DashboardHome.jsx      # Overview hero, stats, tool grid & bookmarks
+│   │   ├── SearchPage.jsx         # Clean dedicated /search results page
+│   │   ├── ToolDetail.jsx         # Builder, visual flowchart, cheatsheets & console
+│   │   ├── Console.jsx            # Terminal output simulator
+│   │   ├── Quiz.jsx               # CLI knowledge quiz
+│   │   ├── Donate.jsx             # Two-column sponsorship page
+│   │   ├── donate/                # UPI, Card, Simulator, Certificate & Sponsor Wall
+│   │   ├── icons.jsx              # Shared ToolIcon & GithubIcon components
+│   │   ├── LegalPopup.jsx         # First-visit legal acknowledgement dialog
+│   │   ├── About.jsx / Footer.jsx / Terms.jsx / Privacy.jsx / Disclaimer.jsx
+│   │   └── css/                   # Component-scoped stylesheets
+│   └── data/
+│       ├── tools/                 # One modular file per CLI tool (25 tools)
+│       └── toolsData.js           # Aggregated tool exports & quiz questions
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── SECURITY.md
 ```
 
 ---
@@ -72,98 +97,70 @@ src/
 ## 💻 Local Development
 
 ### Prerequisites
-Make sure you have Node.js (v18+) and npm installed locally.
 
-### Setup and Running
-1. Clone the repository and navigate to the directory:
-   ```bash
-   git clone <repository-url>
-   cd tools
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Vite hot-reloading development server:
-   ```bash
-   npm run dev
-   ```
-4. Open your browser and navigate to the local host address shown (usually `http://localhost:5173`).
+- **Node.js** v20+ (CI runs on Node 22)
+- **npm** v10+
 
-### Production Build
-To build the application assets for production delivery:
+### Quick Start
+
 ```bash
-npm run build
-# OR if script execution is blocked on Windows:
-npm.cmd run build
+git clone https://github.com/karan-k-code/tools-cli.git
+cd tools-cli
+npm install
+npm run dev
 ```
 
----
+Open the local URL displayed in your terminal (typically `http://localhost:5173`).
 
-## 🌐 Deploying to Vercel
+### Available Scripts
 
-To deploy this project to the Vercel edge network:
-1. Install the Vercel CLI globally:
-   ```bash
-   npm install -g vercel
-   ```
-2. Make sure the `vercel.json` SPA rewrite rules configuration is in place to support path-based history routing:
-   ```json
-   {
-     "rewrites": [
-       { "source": "/(.*)", "destination": "/index.html" }
-     ]
-   }
-   ```
-3. Navigate to the project root and run deployment:
-   ```bash
-   vercel
-   ```
-4. Follow the CLI login and project creation prompts to link and deploy your static build.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite development server with HMR |
+| `npm run lint` | Run ESLint across the repository |
+| `npm run build` | Build production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
 
 ---
 
-## 🛠️ Adding a New CLI Engine
+## 🛠️ Adding a New CLI Tool
 
-To extend the companion dashboard with a new command engine:
-1. Create a new file in `src/data/tools/` (e.g., `mycli.js`) and export your tool object:
-   ```javascript
-   export const mycli = {
-     id: 'my-cli',
-     name: 'My CLI Tool',
-     category: 'Utilities',
-     color: '#accent-hex-color',
-     accentClass: 'my-cli-accent',
-     github: 'https://github.com/username/project',
-     tagline: 'Short description of what it does.',
-     description: 'Detailed description of utility goals.',
-     install: {
-       windows: 'winget install ...',
-       mac: 'brew install ...',
-       linux: 'sudo apt install ...'
-     },
-     visualConcept: { ... },
-     interactiveBuilder: {
-       title: 'Configurator Title',
-       options: [ ... ],
-       generator: (opts) => { ... },
-       simulatedOutput: (opts) => { ... }
-     },
-     cheatsheets: [ ... ]
-   };
-   ```
-2. Open `src/data/toolsData.js`, import your new object, and append it to the `toolsData` array.
-3. Open [index.css](src/index.css) and append matching accent variables:
-   ```css
-   .my-cli-accent {
-     --accent-color: #accent-hex-color;
-     --accent-glow: rgba(red, green, blue, 0.25);
-   }
-   ```
-4. Define your tool icon switch case in [icons mapping](src/components/Sidebar.jsx).
+See the full step-by-step instructions in [CONTRIBUTING.md](./CONTRIBUTING.md#adding-a-new-cli-tool):
+
+1. Create `src/data/tools/<tool-id>.js` exporting the tool config object.
+2. Import and append it to `toolsData` in `src/data/toolsData.js`.
+3. Add `--<tool-id>-color` and `.<tool-id>-accent` in `src/index.css`.
+4. Add an icon case to `ToolIcon` in `src/components/icons.jsx`.
+5. Add the route entry to `public/sitemap.xml`.
+6. Run `npm run lint && npm run build`.
+
+---
+
+## 🌐 Deployment
+
+Configured for **Vercel** SPA routing via `vercel.json`:
+
+```json
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+```
+
+Push to `main` or run `vercel` to deploy.
+
+---
+
+## 🤝 Contributing & Governance
+
+- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
+- Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
+- Report security issues privately per [SECURITY.md](./SECURITY.md).
+- Review release history in [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 
 ## 📝 License
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+Distributed under the **MIT License**. See [LICENSE](./LICENSE) for details.

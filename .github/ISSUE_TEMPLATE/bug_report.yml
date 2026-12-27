@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report a bug, UI glitch, or broken command generator.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the details below so we can reproduce and fix it quickly.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what went wrong.
+      placeholder: Example - On /ffmpeg, selecting MP3 leaves the video stream flag enabled.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1. Navigate to '/...'
+        2. Select '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Affected route / tool
+      description: e.g. `/`, `/search`, `/git`, `/donate`
+      placeholder: /git
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device / Viewport
+      options:
+        - Desktop (> 1024px)
+        - Tablet (641px - 1024px)
+        - Mobile (<= 640px)
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Console errors
+      description: Optional screenshots or browser console logs.

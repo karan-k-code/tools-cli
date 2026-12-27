@@ -29,5 +29,5 @@ The following modern CLI tools have been researched and are recommended to be ad
   - Already valid hex (`#a855f7`), no longer breaks `parseInt` in `DashboardHome.jsx`.
 
 ## 🟡 UI/UX Issues
-- **Wrong Favicon MIME type:**
-  - `index.html`: The favicon `<link>` has `href="k.logo.webp"` but incorrectly specifies `type="image/svg+xml"`. It should be `type="image/webp"`.
+- **Favicon MIME type:**
+  - Resolved — `index.html` now uses `href="k_logo.svg"` with matching `type="image/svg+xml"`.

@@ -1,0 +1,41 @@
+name: New CLI Tool Proposal
+description: Request a new CLI tool to be added with an interactive builder and cheatsheet.
+title: "tool: "
+labels: ["new-tool", "enhancement"]
+body:
+  - type: input
+    id: tool-name
+    attributes:
+      label: Tool name
+      placeholder: e.g. jq, kubectl, curl, fd
+    validations:
+      required: true
+
+  - type: input
+    id: repo-url
+    attributes:
+      label: Official repository or website
+      placeholder: https://github.com/org/repo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Utilities
+        - VCS
+        - AI
+        - Media
+        - Information Gathering
+    validations:
+      required: true
+
+  - type: textarea
+    id: commands
+    attributes:
+      label: Key commands & options to include
+      description: List the most useful commands, flags, or workflows developers use with this tool.
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Application
+    url: https://tools-cli.konshu.in
+    about: Try Tools CLI live in your browser before filing a report.
+  - name: Documentation & Contributing Guide
+    url: https://github.com/karan-k-code/tools-cli/blob/main/CONTRIBUTING.md
+    about: Learn how to run locally, add a new CLI tool, and submit a pull request.
