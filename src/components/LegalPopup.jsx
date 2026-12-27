@@ -1,18 +1,13 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AlertTriangle, Check, ShieldAlert } from "lucide-react";
 import "./css/LegalPopup.css";
 
 const LegalPopup = () => {
   const location = useLocation();
-  const [hasAgreed, setHasAgreed] = useState(false);
-
-  useEffect(() => {
-    const agreed = localStorage.getItem("toolscli_legal_agreed");
-    if (agreed === "true") {
-      setHasAgreed(true);
-    }
-  }, []);
+  const [hasAgreed, setHasAgreed] = useState(
+    () => localStorage.getItem("toolscli_legal_agreed") === "true",
+  );
 
   const handleAgree = () => {
     localStorage.setItem("toolscli_legal_agreed", "true");
